@@ -241,19 +241,14 @@
         "disabled": false,
         "settings": {}
       },
-      "10912811961125325620": {
-        "type": "shopify://apps/absolutely/blocks/absolutely_extension/121741f7-5296-410e-8ae4-71174169eced",
-        "disabled": false,
-        "settings": {}
-      },
       "17809907239693950494": {
         "type": "shopify://apps/ribbon/blocks/ribbon-embed/01a23cea-d3f8-7e72-822f-5d890ab6ddd4",
         "disabled": false,
         "settings": {}
       },
-      "8218531531362863771": {
-        "type": "shopify://apps/kite-discount-free-gift/blocks/app-embed/2c7302c4-455d-4078-a829-48563ba26089",
-        "disabled": true,
+      "18348123794867637515": {
+        "type": "shopify://apps/wiz/blocks/app-embed/240b6bc0-e686-4c07-8fde-eb7ee1949893",
+        "disabled": false,
         "settings": {}
       }
     },
