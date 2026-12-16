@@ -74,7 +74,7 @@
             "card_4_badge": "",
             "card_4_selected": false,
             "card_4_free_shipping": true,
-            "shipping_cost": 5.99,
+            "shipping_cost": 6.0,
             "free_shipping_from": 50,
             "count_mystery": false,
             "title_text": "KAUFE [paid], ERHALTE [free] GRATIS",
@@ -145,7 +145,7 @@
             "card_4_badge": "",
             "card_4_selected": false,
             "card_4_free_shipping": false,
-            "shipping_cost": 5.99,
+            "shipping_cost": 6.0,
             "free_shipping_from": 50,
             "count_mystery": true,
             "title_text": "KAUFE [paid], ERHALTE [free] GRATIS",
@@ -216,7 +216,7 @@
             "card_4_badge": "",
             "card_4_selected": false,
             "card_4_free_shipping": false,
-            "shipping_cost": 5.99,
+            "shipping_cost": 6.0,
             "free_shipping_from": 50,
             "count_mystery": false,
             "title_text": "KAUFE [paid], ERHALTE [free] GRATIS",
@@ -333,6 +333,7 @@
         },
         "fuel04_offer_banner_1": {
           "type": "fuel04_offer_banner",
+          "disabled": true,
           "settings": {
             "heading": "Mehr kaufen, *mehr sparen!* 🎉",
             "sub_text": "Deine Geschenke werden automatisch freigeschaltet.",
@@ -481,6 +482,7 @@
     },
     "fmx_scent_notes": {
       "type": "fmx-scent-notes",
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-4",
         "band_background": "#000000",
