@@ -2373,6 +2373,16 @@
             "heading_3": {
               "label": "Third heading",
               "default": "Heading"
+            },
+            "pairing_1": {
+              "label": "Pairing 1",
+              "info": "Choose an icon or add an image for each pairing"
+            },
+            "pairing_2": {
+              "label": "Pairing 2"
+            },
+            "pairing_3": {
+              "label": "Pairing 3"
             }
           }
         }

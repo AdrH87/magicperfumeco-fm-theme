@@ -1,0 +1,78 @@
+{%- comment -%}
+  fmx-note-photo: Swedish or German note name -> FM note photo filename in Shopify Files (uploaded from the FM store).
+  Usage: {%- capture f -%}{%- render 'fmx-note-photo', name: note -%}{%- endcapture -%} -> "note_vanilla.webp" or empty.
+  Generated from the tsr-bundle tier headings; only true matches (no stand-in photos). German names added for magicperfume.co (the photos must be in this store's Files).
+{%- endcomment -%}
+{%- assign fmx_n = name | downcase | strip -%}
+{%- case fmx_n -%}
+  {%- when 'akigalawood' -%}note_akigalawood.webp
+  {%- when 'aldehyder', 'aldehyde' -%}note_aldehydes.webp
+  {%- when 'bittermandel' -%}note_almond.webp
+  {%- when 'amber', 'amberträ', 'amberwood', 'bärnsten', 'amberholz', 'bernstein' -%}note_amber.webp
+  {%- when 'ambergris', 'ambra', 'graue ambra' -%}note_ambergris.webp
+  {%- when 'ambroxan' -%}note_ambroxan.webp
+  {%- when 'äpple', 'apfel', 'grüner apfel' -%}note_apple.webp
+  {%- when 'bensoe', 'bensoin', 'benzoin', 'siambensoin', 'benzoe', 'siam-benzoe' -%}note_benzoin.webp
+  {%- when 'bergamott', 'kalabrisk bergamott', 'bergamotte', 'kalabrische bergamotte' -%}note_bergamot.webp
+  {%- when 'björk', 'birke' -%}note_birch.webp
+  {%- when 'peppar', 'svartpeppar', 'pfeffer', 'schwarzer pfeffer' -%}note_black-pepper.webp
+  {%- when 'cassis', 'svart vinbär', 'svarta vinbär', 'svartvinbär', 'schwarze johannisbeere' -%}note_blackcurrant.webp
+  {%- when 'blodapelsin', 'röd apelsin', 'blutorange' -%}note_blood-orange.webp
+  {%- when 'choklad', 'kakao', 'mörk choklad', 'schokolade', 'dunkle schokolade' -%}note_cacao.webp
+  {%- when 'kardemumma', 'kardamom' -%}note_cardamom.webp
+  {%- when 'cashmeran', 'kashmeran' -%}note_cashmeran.webp
+  {%- when 'cedar', 'ceder', 'cederträ', 'virginia ceder', 'virginiaceder', 'zeder', 'zedernholz', 'virginia-zeder' -%}note_cedar.webp
+  {%- when 'ceylonkanel', 'kanel', 'zimt', 'ceylon-zimt' -%}note_cinnamon.webp
+  {%- when 'citrusfrukter', 'zitrusfrüchte', 'zitrusnoten' -%}note_citrus.webp
+  {%- when 'kokos', 'kokosnuss' -%}note_coconut.webp
+  {%- when 'cognac' -%}note_cognac.webp
+  {%- when 'fikon', 'fikonblad', 'fikonlöv', 'feige', 'feigenblatt' -%}note_fig.webp
+  {%- when 'granharts', 'tannenharz' -%}note_fir-resin.webp
+  {%- when 'freesia', 'freesie' -%}note_freesia.webp
+  {%- when 'gardenia', 'gardenie' -%}note_gardenia.webp
+  {%- when 'geranium', 'pelargon', 'pelargonium', 'geranie' -%}note_geranium.webp
+  {%- when 'ingefära', 'nigeriansk ingefära', 'ingwer' -%}note_ginger.webp
+  {%- when 'grapefruit', 'grapefrukt' -%}note_grapefruit.webp
+  {%- when 'grön  mandarin', 'grön mandarin', 'grüne mandarine' -%}note_green-mandarin.webp
+  {%- when 'heliotrop' -%}note_heliotrope.webp
+  {%- when 'honung', 'honig' -%}note_honey.webp
+  {%- when 'olibanum', 'rökelse', 'weihrauch' -%}note_incense.webp
+  {%- when 'iris', 'irisrot', 'orris', 'orrisrot', 'iriswurzel', 'veilchenwurzel' -%}note_iris.webp
+  {%- when 'indisk jasmin', 'jasmin', 'jasmin sambac', 'marockansk jasmin', 'sambacjasmin', 'storbladig jasmin' -%}note_jasmine.webp
+  {%- when 'enbär', 'wacholder', 'wacholderbeere' -%}note_juniper.webp
+  {%- when 'lavendel' -%}note_lavender.webp
+  {%- when 'läder', 'leder' -%}note_leather.webp
+  {%- when 'amalficitron', 'citron', 'citronskal', 'lemon', 'siciliansk citron', 'zitrone', 'zitronenschale', 'amalfi-zitrone', 'sizilianische zitrone' -%}note_lemon.webp
+  {%- when 'liljekonvalj', 'maiglöckchen' -%}note_lily-of-the-valley.webp
+  {%- when 'clementin', 'italiensk mandarin', 'mandarin', 'mandarin apelsin', 'mandarinapelsin', 'röd mandarin', 'mandarine', 'rote mandarine', 'italienische mandarine', 'clementine' -%}note_mandarin.webp
+  {%- when 'mint', 'mynta', 'minze', 'pfefferminze' -%}note_mint.webp
+  {%- when 'mysk', 'vit mysk', 'moschus', 'weißer moschus' -%}note_musk.webp
+  {%- when 'neroli', 'tunisisk neroli' -%}note_neroli.webp
+  {%- when 'muskot', 'muskotnöt', 'muskat', 'muskatnuss' -%}note_nutmeg.webp
+  {%- when 'apelsinblomma', 'tunisisk apelsinblomma', 'orangenblüte', 'orangenblüten' -%}note_orange-blossom.webp
+  {%- when 'apelsin', 'siciliansk apelsin', 'orange', 'sizilianische orange' -%}note_orange.webp
+  {%- when 'orkidé', 'orchidee' -%}note_orchid.webp
+  {%- when 'agarträ', 'agarträ (oud)', 'agarwood', 'oud', 'oudholz', 'adlerholz' -%}note_oud.webp
+  {%- when 'indisk patchouli', 'indonesisk patchouli', 'patchouli' -%}note_patchouli.webp
+  {%- when 'persika', 'pfirsich' -%}note_peach.webp
+  {%- when 'päron', 'birne' -%}note_pear.webp
+  {%- when 'pion', 'pfingstrose' -%}note_peony.webp
+  {%- when 'ananas' -%}note_pineapple.webp
+  {%- when 'pink pepper', 'rosa peppar', 'rosapeppar', 'rosépeppar', 'rosa pfeffer' -%}note_pink-pepper.webp
+  {%- when 'plommon', 'pflaume' -%}note_plum.webp
+  {%- when 'pralin', 'praliné', 'praline' -%}note_praline.webp
+  {%- when 'hallon', 'röda bär', 'röda vinbär', 'himbeere', 'rote früchte', 'rote beeren' -%}note_red-fruits.webp
+  {%- when 'bulgarisk ros', 'damaskros', 'damastros', 'grasse ros', 'ros', 'turkisk ros', 'vit ros', 'rose', 'bulgarische rose', 'damaszener rose', 'türkische rose' -%}note_rose.webp
+  {%- when 'saffran', 'safran' -%}note_saffron.webp
+  {%- when 'muskatellsalvia', 'salvia', 'salbei', 'muskatellersalbei' -%}note_sage.webp
+  {%- when 'australiskt sandelträ', 'sandelträ', 'sandelholz' -%}note_sandalwood.webp
+  {%- when 'salt', 'meersalz', 'salz' -%}note_sea-salt.webp
+  {%- when 'akvatiska noter', 'havsanteckningar', 'havsvatten', 'marina noter', 'meeresnoten', 'aquatische noten', 'marine noten' -%}note_sea-water.webp
+  {%- when 'tobak', 'tobaksblad', 'tabak', 'tabakblatt' -%}note_tobacco.webp
+  {%- when 'toffee' -%}note_toffee.webp
+  {%- when 'tonka', 'tonkaböna', 'tonkabönor', 'tonkabohne', 'tonkabohnen' -%}note_tonka-bean.webp
+  {%- when 'tuberosa', 'tuberose' -%}note_tuberose.webp
+  {%- when 'bourbonvanilj', 'madagaskarvanilj', 'madagaskisk vanilj', 'svart vanilj', 'vanilj', 'vanilj absolut', 'vanille', 'bourbon-vanille', 'madagaskar-vanille' -%}note_vanilla.webp
+  {%- when 'haitisk vetiver', 'vetiver' -%}note_vetiver.webp
+  {%- when 'träiga noter', 'träiga toner', 'tränoter', 'holzige noten', 'hölzer' -%}note_woody-notes.webp
+{%- endcase -%}

@@ -1787,5 +1787,16 @@
         "default": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
       }
     ]
+  },
+  {
+    "name": "FM product cards",
+    "settings": [
+      {
+        "type": "textarea",
+        "id": "product_card_promo_text",
+        "label": "Product card promo text",
+        "info": "Rolling offer strip on the product card images (FM product carousel). One message per line. Leave empty to hide it."
+      }
+    ]
   }
 ]
