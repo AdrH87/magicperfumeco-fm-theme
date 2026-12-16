@@ -1,7 +1,7 @@
-{%- comment -%} all-parfym-copy: copy for /collections/all only (handle all), from the collection body in the market language. Renders only when the body carries the [[split]] marker: part "top" = text before it (above the grid), part "bottom" = text after it (below the grid). Added 2026-12-16. {%- endcomment -%}
-{%- if collection.handle == 'all' and collection.description contains '[[split]]' -%}
-  {%- assign apc_parts = collection.description | split: '[[split]]' -%}
-  <section class="apc apc--{{ section.settings.part }} page-width">
+{%- comment -%} all-parfym-copy (MP): German copy below the grid on /collections/all only. The opener comes from the collection body (rendered by the hero section). Added 2026-12-16. {%- endcomment -%}
+{%- if collection.handle == 'all' -%}
+  {%- assign apc_r = routes.root_url | remove_last: '/' -%}
+  <section class="apc page-width">
     <style>
       .apc{max-width:820px;margin:28px auto;padding:0 16px;line-height:1.65;font-size:15.5px}
       .apc h2{font-size:clamp(22px,3vw,28px);line-height:1.25;margin:0 0 12px}
@@ -9,13 +9,10 @@
       .apc p{margin:0 0 .9em}
       .apc a{text-decoration:underline}
     </style>
-    {%- if section.settings.part == 'top' -%}
-      {{ apc_parts[0] }}
-    {%- else -%}
-      {{ apc_parts[1] }}
-    {%- endif -%}
+    <p>Du willst gezielter suchen? Schau in <a href="{{ apc_r }}/collections/alle-damendufte">Damendüfte</a>, <a href="{{ apc_r }}/collections/alle-herrendufte">Herrendüfte</a>, <a href="{{ apc_r }}/collections/vanille-parfum">Vanille-Parfüm</a>, <a href="{{ apc_r }}/collections/amber-parfum">Amber-Parfüm</a>, <a href="{{ apc_r }}/collections/frische-parfums">frische Parfüms</a> oder <a href="{{ apc_r }}/collections/holzige-parfums">holzige Parfüms</a>. Unsere Ratgeber <a href="{{ apc_r }}/blogs/news/herren-duftzwillinge-im-vergleich">Herren-Duftzwillinge im Vergleich</a> und <a href="{{ apc_r }}/blogs/news/damenparfum-unter-30-euro">Damenparfum unter 30 Euro</a> helfen bei der Auswahl.</p><h2>Häufige Fragen zu Parfüm</h2><h3>Wo kann ich Parfüm online kaufen?</h3><p>Bei Magic Perfume bestellst du Eau de Parfum direkt online. Wir versenden innerhalb von 24 Stunden, die Lieferung dauert 3–5 Werktage. Passt der Duft nicht, hast du unsere 60 Tage Duftgarantie.</p><h3>Was kostet Parfüm bei Magic Perfume?</h3><p>Alle Düfte sind Eau de Parfum und gibt es ab 24 € (50 ml). Den Preis jedes Dufts siehst du direkt in der Übersicht.</p><h3>Wie lange hält das Parfüm?</h3><p>Unsere Eau de Parfum halten 12+ Stunden. Wie lange genau, hängt auch von Haut und Wetter ab.</p><h3>Was ist der Unterschied zwischen Eau de Parfum und Eau de Toilette?</h3><p>Eau de Parfum enthält mehr Parfümöl, deshalb hält der Duft länger und wirkt intensiver. Mehr dazu in unserem Ratgeber <a href="{{ apc_r }}/blogs/news/eau-de-parfum-oder-eau-de-toilette">Eau de Parfum oder Eau de Toilette</a>.</p><h3>Wie finde ich das passende Parfüm für mich?</h3><p>Starte mit der Duftrichtung, die du ohnehin magst: süß, frisch, holzig oder blumig. Ein guter Einstieg ist unsere Übersicht <a href="{{ apc_r }}/pages/parfum-aehnlich-wie">Parfüm ähnlich wie</a>.</p>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wo kann ich Parfüm online kaufen?", "acceptedAnswer": {"@type": "Answer", "text": "Bei Magic Perfume bestellst du Eau de Parfum direkt online. Wir versenden innerhalb von 24 Stunden, die Lieferung dauert 3–5 Werktage. Passt der Duft nicht, hast du unsere 60 Tage Duftgarantie."}}, {"@type": "Question", "name": "Was kostet Parfüm bei Magic Perfume?", "acceptedAnswer": {"@type": "Answer", "text": "Alle Düfte sind Eau de Parfum und gibt es ab 24 € (50 ml). Den Preis jedes Dufts siehst du direkt in der Übersicht."}}, {"@type": "Question", "name": "Wie lange hält das Parfüm?", "acceptedAnswer": {"@type": "Answer", "text": "Unsere Eau de Parfum halten 12+ Stunden. Wie lange genau, hängt auch von Haut und Wetter ab."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen Eau de Parfum und Eau de Toilette?", "acceptedAnswer": {"@type": "Answer", "text": "Eau de Parfum enthält mehr Parfümöl, deshalb hält der Duft länger und wirkt intensiver. Mehr dazu in unserem Ratgeber Eau de Parfum oder Eau de Toilette."}}, {"@type": "Question", "name": "Wie finde ich das passende Parfüm für mich?", "acceptedAnswer": {"@type": "Answer", "text": "Starte mit der Duftrichtung, die du ohnehin magst: süß, frisch, holzig oder blumig. Ein guter Einstieg ist unsere Übersicht Parfüm ähnlich wie."}}]}</script>
   </section>
 {%- endif -%}
 {% schema %}
-{"name":"All page copy","settings":[{"type":"select","id":"part","label":"Part","default":"top","options":[{"value":"top","label":"Top (above grid)"},{"value":"bottom","label":"Bottom (below grid)"}]}],"presets":[{"name":"All page copy"}]}
+{"name":"All page copy","settings":[{"type":"select","id":"part","label":"Part","default":"bottom","options":[{"value":"bottom","label":"Bottom"}]}],"presets":[{"name":"All page copy"}]}
 {% endschema %}
