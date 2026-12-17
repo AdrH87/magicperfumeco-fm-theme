@@ -527,7 +527,6 @@
 {
   "name": "t:sections.header.name",
   "class": "section-header",
-  "max_blocks": 3,
   "settings": [
     {
       "type": "select",
@@ -559,13 +558,6 @@
       "id": "menu",
       "default": "main-menu",
       "label": "t:sections.header.settings.menu.label"
-    },
-    {
-      "type": "text",
-      "id": "mobile_menu",
-      "label": "Phone menu (flat): menu handle",
-      "default": "handy-menu",
-      "info": "Handle of a menu from Content > Menus, e.g. handy-menu. Only its top-level links show in the phone menu, without sub-menus. Empty = top level of the main menu."
     },
     {
       "type": "text",
@@ -732,11 +724,81 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Menu drawer",
+      "info": "Phone and tablet menu, built from the blocks of this section (category rows, bundle rows, menu items)."
+    },
+    {
+      "type": "color",
+      "id": "nav_accent",
+      "label": "Accent (search button, price pills)",
+      "default": "#d4a72c"
+    },
+    {
+      "type": "color",
+      "id": "nav_accent_text",
+      "label": "Text on accent",
+      "default": "#121212"
+    },
+    {
+      "type": "text",
+      "id": "nav_label_categories",
+      "label": "Heading above categories",
+      "default": "Kategorien"
+    },
+    {
+      "type": "text",
+      "id": "nav_label_deals",
+      "label": "Heading above bundles",
+      "default": "Beliebte Sets"
+    },
+    {
+      "type": "text",
+      "id": "nav_deal_sub",
+      "label": "Bundle row text",
+      "info": "[percent] = saving against the compare-at price.",
+      "default": "Setpreis · spare [percent]%"
+    },
+    {
+      "type": "text",
+      "id": "nav_label_more",
+      "label": "Heading above other links",
+      "default": "Mehr"
     }
   ],
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "nav_category",
+      "name": "Menu: category row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Für Ihn" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "url", "id": "url", "label": "Link", "info": "Optional, e.g. a page. Used instead of the collection link." },
+        { "type": "image_picker", "id": "image", "label": "Thumbnail", "info": "Empty = the collection image." }
+      ]
+    },
+    {
+      "type": "nav_deal",
+      "name": "Menu: bundle row",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Bundle product" },
+        { "type": "text", "id": "title", "label": "Title", "info": "Empty = product title." },
+        { "type": "text", "id": "badge", "label": "Badge", "info": "Optional, e.g. Bester Preis" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Empty = product image." }
+      ]
+    },
+    {
+      "type": "menu_item",
+      "name": "Menu: link row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Bestseller" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
     }
   ]
 }

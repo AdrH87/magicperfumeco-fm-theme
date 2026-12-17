@@ -86,7 +86,8 @@
   </div>
 {% endif %}
 
-{% assign bundle_collection_handles = 'best-sellers,new' | split: ',' %}
+{% comment %} Fixed-price bundles offer only the 20% perfumes; 'New' stays a filter by membership {% endcomment %}
+{% assign bundle_collection_handles = 'perfumes-20' | split: ',' %}
 {% assign product_count = product.metafields.custom.bundle_size %}
 {% assign dropdown_ml = product.metafields.custom.select_bundle_dropdown_ml | default: "50" %}
 {% assign bundle_ml = dropdown_ml | append: "ml" %}
@@ -285,7 +286,7 @@
                 occasion: "{{ bundle_product.metafields.custom.occasion | escape }}",
                 tags: {{ bundle_product.tags | json }},
                 collections: "{{ collection_handles }}",
-                isNewArrival: {% if bundle_collection_handle == 'new' %}true{% else %}false{% endif %},
+                {% assign pool_member_of = ',' | append: collection_handles | append: ',' %}isNewArrival: {% if pool_member_of contains ',new,' or pool_member_of contains ',neue-dufte,' %}true{% else %}false{% endif %},
                 variants: {
                   {{ bundle_size_token | json }}: {
                     title: {{ bundle_variant.title | json }},
