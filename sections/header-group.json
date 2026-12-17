@@ -169,7 +169,6 @@
       "settings": {
         "logo_position": "middle-left",
         "menu": "main-menu",
-        "mobile_menu": "handy-menu",
         "search_label": "Duft oder Marke suchen",
         "menu_type_desktop": "dropdown",
         "sticky_header_type": "on-scroll-up",
@@ -182,8 +181,109 @@
         "mobile_logo_position": "center",
         "margin_bottom": 0,
         "padding_top": 20,
-        "padding_bottom": 20
-      }
+        "padding_bottom": 20,
+        "nav_accent": "#d4a72c",
+        "nav_accent_text": "#121212",
+        "nav_label_categories": "Kategorien",
+        "nav_label_deals": "Beliebte Sets",
+        "nav_deal_sub": "Setpreis · spare [percent]%",
+        "nav_label_more": "Mehr"
+      },
+      "blocks": {
+        "nav_category_gifts": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Geschenkideen",
+            "collection": "",
+            "url": "/pages/geschenkideen",
+            "image": "shopify://shop_images/geschenkguide-hero-mobile.webp"
+          }
+        },
+        "nav_category_man": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Für Ihn",
+            "collection": "fuer-maenner",
+            "url": "",
+            "image": "shopify://shop_images/Magyx_Website_01.jpg"
+          }
+        },
+        "nav_category_woman": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Für Sie",
+            "collection": "fuer-frauen",
+            "url": "",
+            "image": "shopify://shop_images/Magyx_Website_02.webp"
+          }
+        },
+        "nav_category_unisex": {
+          "type": "nav_category",
+          "settings": {
+            "label": "Unisex",
+            "collection": "unisex",
+            "url": "",
+            "image": "shopify://shop_images/Magyx_Website_03.webp"
+          }
+        },
+        "nav_deal_3x50": {
+          "type": "nav_deal",
+          "settings": {
+            "product": "3-x-50ml-duftgarderobe-44",
+            "title": "3 × 50 ml Starterset",
+            "badge": ""
+          }
+        },
+        "nav_deal_6x50": {
+          "type": "nav_deal",
+          "settings": {
+            "product": "6-x-50ml-duftgarderobe-64",
+            "title": "6 × 50 ml Duftgarderobe",
+            "badge": ""
+          }
+        },
+        "nav_deal_8x50": {
+          "type": "nav_deal",
+          "settings": {
+            "product": "8x-50ml-parfumflaschen",
+            "title": "8 × 50 ml Parfümflaschen",
+            "badge": "Bester Preis"
+          }
+        },
+        "menu_item_gifts": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Geschenke",
+            "url": "shopify://pages/geschenkideen"
+          }
+        },
+        "menu_item_bestseller": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Bestseller",
+            "url": "shopify://collections/bestseller-singles"
+          }
+        },
+        "menu_item_new": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Neue Düfte",
+            "url": "shopify://collections/neue-dufte"
+          }
+        }
+      },
+      "block_order": [
+        "nav_category_gifts",
+        "nav_category_man",
+        "nav_category_woman",
+        "nav_category_unisex",
+        "nav_deal_3x50",
+        "nav_deal_6x50",
+        "nav_deal_8x50",
+        "menu_item_gifts",
+        "menu_item_bestseller",
+        "menu_item_new"
+      ]
     },
     "mgx_search": {
       "type": "mgx-search",
