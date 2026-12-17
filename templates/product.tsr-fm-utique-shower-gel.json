@@ -266,7 +266,7 @@
         "quantity_breaker_fm": {
           "type": "quantity_breaker",
           "settings": {
-            "show_quantity_breaker": true,
+            "show_quantity_breaker": false,
             "picker_collection": "",
             "size_order": "200",
             "default_size": "200",
@@ -346,11 +346,23 @@
         "fuel03_pair_v2": {
           "type": "fuel03_pair_scent_v2",
           "settings": {}
+        },
+        "ph_badges_1": {
+          "type": "ph_badges",
+          "settings": {
+            "icon_1": "flame",
+            "chip_1": "Mit Pheromonen",
+            "icon_2": "layers",
+            "chip_2": "Passend zum UTIQUE-Parfum",
+            "icon_3": "leaf",
+            "chip_3": "Vegan"
+          }
         }
       },
       "block_order": [
         "custom_rating_text_6nA37B",
         "title",
+        "ph_badges_1",
         "inspired_by_CYaPpm",
         "fmx_selling_points",
         "custom_liquid_eKzwKK",
@@ -384,7 +396,7 @@
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 36,
-        "padding_bottom": 8
+        "padding_bottom": 56
       }
     },
     "fmx_product_rail": {
@@ -394,8 +406,8 @@
         "collection": "neue-dufte",
         "products_count": 10,
         "color_scheme": "scheme-1",
-        "padding_top": 8,
-        "padding_bottom": 8
+        "padding_top": 16,
+        "padding_bottom": 80
       }
     },
     "fmx_faq": {
@@ -456,10 +468,26 @@
             "heading": "Wie lange dauert die Lieferung?",
             "row_content": "<p>Deine Bestellung wird innerhalb von 3–5 Werktagen geliefert.</p>"
           }
+        },
+        "ph_faq_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Was bedeutet „mit Pheromonen“?",
+            "row_content": "<p>Die Formel enthält Pheromone als Teil des Dufterlebnisses. Du verwendest das Duschgel ganz normal, und der Duft begleitet dich, wenn du aus der Dusche steigst.</p>"
+          }
+        },
+        "ph_faq_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Werden andere einen Unterschied bemerken?",
+            "row_content": "<p>Als Erstes fällt der Duft auf. Wie er wahrgenommen wird, ist von Person zu Person verschieden, deshalb versprechen wir keine bestimmte Wirkung. Soll der Duft länger halten, schließe mit dem UTIQUE-Parfum im selben Duft ab.</p>"
+          }
         }
       },
       "block_order": [
         "scent_notes",
+        "ph_faq_1",
+        "ph_faq_2",
         "collapsible_row_1",
         "collapsible_row_2",
         "collapsible_row_3",
@@ -475,8 +503,8 @@
         "closing_text": "",
         "color_scheme": "scheme-1",
         "open_first_collapsible_row": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 96,
+        "padding_bottom": 80
       }
     },
     "fmx_scent_notes": {
@@ -494,7 +522,8 @@
         "label_season": "Saison",
         "padding_top": 80,
         "padding_bottom": 80
-      }
+      },
+      "disabled": true
     },
     "fmx_stacks_up": {
       "type": "fmx-stacks-up",
@@ -554,9 +583,18 @@
             "stack_subheading": "Lieb es oder erhalte dein Geld zurück – ohne Wenn und Aber",
             "dupes_mark": "no"
           }
+        },
+        "ph_stack_1": {
+          "type": "stack",
+          "settings": {
+            "stack_heading": "Mit Pheromonen",
+            "stack_subheading": "Pheromone in der Formel",
+            "dupes_mark": "no"
+          }
         }
       },
       "block_order": [
+        "ph_stack_1",
         "stack_bYEPRF",
         "stack_6Lb6R6",
         "stack_CD4imb",
@@ -574,14 +612,14 @@
         "theirs_label": "Duschgels",
         "dupes_enable": true,
         "dupes_label": "Andere Alternativen",
-        "btn_text": "Bestseller entdecken",
-        "btn_url": "/collections/best-sellers",
+        "btn_text": "",
+        "btn_url": "",
         "proof_1": "Versand innerhalb von 24 Stunden",
         "proof_2": "Geliebt von 10.000+",
         "yes_label": "Ja",
         "no_label": "Nein",
-        "padding_top": 80,
-        "padding_bottom": 80
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
     "fmx_image_and_text": {
@@ -1070,7 +1108,7 @@
         "review_de_36"
       ],
       "settings": {
-        "color_scheme": "scheme-1",
+        "color_scheme": "scheme-2",
         "heading": "Geliebt von über 10.000 Duftliebhabern",
         "review_text": "Über 10.000 verifizierte Duftliebhaber",
         "rating_value": "",
@@ -1081,23 +1119,179 @@
         "columns_mobile": "1",
         "button_text": "Weitere Bewertungen anzeigen",
         "loading_text": "Bewertungen werden geladen …",
-        "padding_top": 80,
-        "padding_bottom": 80
-      }
+        "padding_top": 96,
+        "padding_bottom": 96
+      },
+      "custom_css": [
+        ".pm-reviews {background: #faf9f6;}"
+      ]
     },
     "floating-atc": {
       "type": "fmx-floating-atc",
       "settings": {}
+    },
+    "ph_benefits": {
+      "type": "ph-benefits",
+      "blocks": {
+        "ph_benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "flame",
+            "title": "Mit Pheromonen",
+            "text": "Pheromone in der Formel verleihen dem Duft eine zusätzliche Dimension."
+          }
+        },
+        "ph_benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "layers",
+            "title": "Derselbe Duft wie das Parfum",
+            "text": "Dieselbe Duftkomposition wie das UTIQUE-Parfum."
+          }
+        },
+        "ph_benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "title": "Biohydration Plus™",
+            "text": "Reinigt sanft und trocknet die Haut nicht aus."
+          }
+        },
+        "ph_benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Vegane Formel",
+            "text": "Vegan und tierversuchsfrei."
+          }
+        }
+      },
+      "block_order": [
+        "ph_benefit_1",
+        "ph_benefit_2",
+        "ph_benefit_3",
+        "ph_benefit_4"
+      ],
+      "settings": {
+        "heading_1": "Pheromone in der Formel.",
+        "heading_2": "Gemacht, um aufzufallen.",
+        "badge_top": "Enthält",
+        "badge_main": "Pheromone",
+        "badge_bottom": "in der Formel",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "eyebrow": "Duschgel mit Pheromonen",
+        "image_asset": "ph-utique-mood.jpg"
+      }
+    },
+    "ph_duo": {
+      "type": "ph-duo",
+      "blocks": {
+        "ph_item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "sparkle",
+            "text": "Samtweicher Schaum"
+          }
+        },
+        "ph_item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "drop",
+            "text": "Trocknet die Haut nicht aus"
+          }
+        },
+        "ph_item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "text": "Vegan & tierversuchsfrei"
+          }
+        },
+        "ph_step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Aufschäumen.",
+            "text": "Eine kleine Menge auf der nassen Haut einmassieren."
+          }
+        },
+        "ph_step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Abspülen und trocken tupfen.",
+            "text": "Nicht rubbeln, so bleibt der Duft erhalten."
+          }
+        },
+        "ph_step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Mit dem Parfum abschließen.",
+            "text": "Derselbe Duft als Parfum."
+          }
+        }
+      },
+      "block_order": [
+        "ph_item_1",
+        "ph_item_2",
+        "ph_item_3",
+        "ph_step_1",
+        "ph_step_2",
+        "ph_step_3"
+      ],
+      "settings": {
+        "heading_1": "Samtweicher Schaum.",
+        "heading_2": "Seidenweiche Haut.",
+        "use_product_image": true,
+        "steps_title": "So wendest du es an",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "background": "white",
+        "media_right": false,
+        "eyebrow": "Das Gefühl unter der Dusche",
+        "image_asset": "ph-utique-lather.jpg"
+      }
+    },
+    "ph_layering": {
+      "type": "ph-layering",
+      "settings": {
+        "eyebrow": "Duft-Layering",
+        "heading_1": "Erst das Duschgel, dann das Parfum.",
+        "heading_2": "",
+        "heading_3": "Der Duft hält länger.",
+        "text": "<p>Das Duschgel hat dieselbe Duftkomposition wie das UTIQUE-Parfum. Beginne unter der Dusche und schließe mit dem Parfum ab – so baust du den Duft in zwei Schichten auf, die länger durch den Tag halten.</p>",
+        "use_product_image": true,
+        "eq_a": "Duschgel",
+        "eq_b": "Parfum",
+        "eq_result": "Duft in zwei Schichten",
+        "timeline_enable": true,
+        "timeline_title": "So bauen die Schichten den Duft auf",
+        "bar_1_label": "Nur Parfum",
+        "bar_1_note": "Verblasst im Laufe des Tages",
+        "bar_1_value": 50,
+        "bar_2_label": "Duschgel + Parfum",
+        "bar_2_note": "Verstärkt und verlängert",
+        "bar_2_value": 90,
+        "axis": "Morgen, Mittag, Nachmittag, Abend",
+        "footnote": "Illustration. Wie lange der Duft wahrnehmbar ist, hängt von Hauttyp und Menge ab.",
+        "button_label": "Zum Parfum",
+        "button_link": "shopify://collections/all",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "background": "cream"
+      }
     }
   },
   "order": [
     "main",
-    "fmx_product_rail",
-    "fmx_faq",
-    "fmx_scent_notes",
+    "ph_benefits",
+    "ph_duo",
+    "ph_layering",
     "fmx_stacks_up",
-    "fmx_image_and_text",
     "fmx_reviews",
+    "fmx_faq",
+    "fmx_product_rail",
+    "fmx_scent_notes",
+    "fmx_image_and_text",
     "floating-atc"
   ]
 }

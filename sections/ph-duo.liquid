@@ -1,0 +1,120 @@
+{%- comment -%}
+  ph-duo: a full-width band (white, cream or green) with a photo on one side and the copy on the
+  other: eyebrow, heading, icon list and a short numbered how-to. Pheromone product template.
+{%- endcomment -%}
+{{ 'fmxp-base.css' | asset_url | stylesheet_tag }}
+{{ 'ph-pheromone.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign split_image = section.settings.image
+  if split_image == blank and section.settings.image_asset == blank and section.settings.use_product_image and product
+    assign split_image = product.featured_image
+  endif
+  assign items = section.blocks | where: 'type', 'item'
+  assign steps = section.blocks | where: 'type', 'step'
+-%}
+<div class="premium">
+  <section class="ph ph-duo ph-band ph-bg--{{ section.settings.background }}{% if section.settings.media_right %} ph-duo--media-right{% endif %}" style="--ph-pt: {{ section.settings.padding_top }}px; --ph-pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="PhDuo-{{ section.id }}">
+    <div class="pm-container">
+      <div class="ph-duo__grid">
+        {%- if split_image != blank or section.settings.image_asset != blank -%}
+          <div class="ph-duo__media">
+            {%- if split_image != blank -%}
+              {{ split_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: split_image.alt }}
+            {%- else -%}
+              <img src="{{ section.settings.image_asset | asset_url }}" alt="" width="1280" height="720" loading="lazy">
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        <div class="ph-duo__copy">
+          {%- if section.settings.eyebrow != blank -%}<p class="ph-eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+          <h2 id="PhDuo-{{ section.id }}" class="ph-h2">
+            {{- section.settings.heading_1 | escape -}}
+            {%- if section.settings.heading_2 != blank %} <em>{{ section.settings.heading_2 | escape }}</em>{%- endif -%}
+          </h2>
+          {%- if section.settings.text != blank -%}<div class="ph-text pm-body-lg">{{ section.settings.text }}</div>{%- endif -%}
+          {%- if items.size > 0 -%}
+            <ul class="ph-list" role="list">
+              {%- for block in items -%}
+                <li class="ph-list__item" {{ block.shopify_attributes }}>
+                  <span class="ph-list__icon">{%- render 'ph-icon', icon: block.settings.icon, size: 16, stroke: 1.8 -%}</span>
+                  <span>{{ block.settings.text | escape }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          {%- if steps.size > 0 -%}
+            <div class="ph-steps">
+              {%- if section.settings.steps_title != blank -%}<p class="ph-eyebrow pm-eyebrow">{{ section.settings.steps_title | escape }}</p>{%- endif -%}
+              <ol class="ph-steps__list">
+                {%- for block in steps -%}
+                  <li class="ph-steps__item" {{ block.shopify_attributes }}>
+                    <span>
+                      <span class="ph-steps__title">{{ block.settings.title | escape }}</span>
+                      {%- if block.settings.text != blank -%}<span class="ph-steps__text">{{ block.settings.text | escape }}</span>{%- endif -%}
+                    </span>
+                  </li>
+                {%- endfor -%}
+              </ol>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{% schema %}
+{
+  "name": "Pheromone: Bild und Liste",
+  "tag": "div",
+  "class": "section ph-section",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "select", "id": "background", "label": "Hintergrund", "default": "white", "options": [ { "value": "white", "label": "Weiß" }, { "value": "cream", "label": "Creme" }, { "value": "green", "label": "Grün" } ] },
+    { "type": "checkbox", "id": "media_right", "label": "Bild rechts", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Kleine Überschrift" },
+    { "type": "text", "id": "heading_1", "label": "Überschrift Zeile 1", "default": "Samtweicher Schaum." },
+    { "type": "text", "id": "heading_2", "label": "Überschrift, hervorgehobener Teil", "default": "Seidenweiche Haut." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "image_picker", "id": "image", "label": "Bild", "info": "Schaum oder Textur, Querformat." },
+    { "type": "text", "id": "image_asset", "label": "Bilddatei aus dem Theme (assets)", "info": "Wird nur verwendet, wenn oben kein Bild gewählt ist." },
+    { "type": "checkbox", "id": "use_product_image", "label": "Produktbild anzeigen, wenn kein Bild gewählt ist", "default": true },
+    { "type": "text", "id": "steps_title", "label": "Überschrift der Schritte", "default": "So wendest du es an" },
+    { "type": "range", "id": "padding_top", "label": "Abstand oben", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Abstand unten", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Punkt",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "sparkle", "options": [
+          { "value": "sparkle", "label": "Funkeln" }, { "value": "drop", "label": "Tropfen" }, { "value": "leaf", "label": "Blatt" },
+          { "value": "flame", "label": "Flamme" }, { "value": "layers", "label": "Schichten" }, { "value": "heart", "label": "Herz" }, { "value": "check", "label": "Häkchen" }
+        ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Samtweicher Schaum" }
+      ]
+    },
+    {
+      "type": "step",
+      "name": "Schritt",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titel", "default": "Aufschäumen." },
+        { "type": "text", "id": "text", "label": "Text", "default": "Eine kleine Menge auf der nassen Haut einmassieren." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pheromone: Bild und Liste",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "sparkle", "text": "Samtweicher Schaum" } },
+        { "type": "item", "settings": { "icon": "drop", "text": "Trocknet die Haut nicht aus" } },
+        { "type": "item", "settings": { "icon": "leaf", "text": "Vegan & tierversuchsfrei" } },
+        { "type": "step", "settings": { "title": "Aufschäumen.", "text": "Eine kleine Menge auf der nassen Haut einmassieren." } },
+        { "type": "step", "settings": { "title": "Abspülen und trocken tupfen.", "text": "Nicht rubbeln, so bleibt der Duft erhalten." } },
+        { "type": "step", "settings": { "title": "Mit dem Parfum abschließen.", "text": "Derselbe Duft als Parfum." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
