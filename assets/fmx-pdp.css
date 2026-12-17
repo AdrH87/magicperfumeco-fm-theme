@@ -1561,3 +1561,18 @@ body:has(.fmx-pdp-scope) #floatingAtc button.shimmer-btn:hover {
     border-radius: var(--pm-radius-sm);
   }
 }
+
+/* Section setting "Hide image gallery" (hide_media): only the main image shows; the other slides,
+   the thumbnails and the counter + arrows bar are hidden (Swiper skips hidden slides). */
+.premium .pm-pdp.pm-pdp--main-only .pm-gallery__row .swiper-slide:not(:first-child),
+.premium .pm-pdp.pm-pdp--main-only .pm-gallery__bar,
+.premium .pm-pdp.pm-pdp--main-only .pm-gallery__side {
+  display: none;
+}
+
+@media (max-width: 989px) {
+  .premium .pm-pdp.pm-pdp--main-only .pm-gallery:has(.pm-gallery__thumbs .productThumbnail) {
+    display: block;
+    padding-right: 0;
+  }
+}
