@@ -250,13 +250,6 @@
             "badge": "Bester Preis"
           }
         },
-        "menu_item_gifts": {
-          "type": "menu_item",
-          "settings": {
-            "label": "Geschenke",
-            "url": "shopify://pages/geschenkideen"
-          }
-        },
         "menu_item_bestseller": {
           "type": "menu_item",
           "settings": {
@@ -294,7 +287,6 @@
         "nav_deal_3x50",
         "nav_deal_6x50",
         "nav_deal_8x50",
-        "menu_item_gifts",
         "menu_item_utique",
         "menu_item_intense",
         "menu_item_bestseller",
