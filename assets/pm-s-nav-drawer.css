@@ -3,6 +3,12 @@
    Shell (fixed, full height, slides in from the left, dimmed page) from tryscent.co pm-header.css; it overrides
    Dawn's component-menu-drawer.css by specificity and leaves Dawn's open state (.menu-opening) in charge. */
 
+/* While the drawer is open the header section sits above the countdown bar (z-4) and fixed page chrome
+   (Dawn adds .menu-open to .section-header while the drawer is open) */
+.section-header.shopify-section-group-header-group.menu-open {
+  z-index: 20;
+}
+
 /* Backdrop (Dawn draws it on the burger summary's ::before while open) */
 .header-wrapper .header__icon--menu[aria-expanded='true']::before {
   content: '';
