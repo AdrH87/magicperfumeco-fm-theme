@@ -631,7 +631,45 @@
                       <span class="pm-rating__label">{{ 'ts_l10n.rating_excellent' | t: rating: block.settings.rating }}</span>
                       <span class="pm-rating__sep" aria-hidden="true">|</span>
                     {%- endif -%}
-                    <a class="pm-rating__link" href="#reviews">{{ block.settings.text }}</a>
+                    {%- liquid
+                      # "Judge.me numbers" on: the shop's live Judge.me rating and count (shop metafields), as on the other product pages
+                      assign shop_rating = shop.metafields.judgeme.all_reviews_rating | plus: 0
+                      assign shop_rating_count = shop.metafields.judgeme.all_reviews_count | plus: 0
+                    -%}
+                    <a class="pm-rating__link" href="#reviews">
+                      {%- if block.settings.use_judgeme and shop_rating > 0 and shop_rating_count > 0 -%}
+                        {%- liquid
+                          assign shop_rating_text = shop_rating | round: 1 | append: '' | replace: '.', ','
+                          if shop_rating_count >= 1000
+                            assign count_k = shop_rating_count | divided_by: 1000
+                            assign count_rest = shop_rating_count | modulo: 1000 | prepend: '00' | slice: -3, 3
+                            assign shop_rating_count_text = count_k | append: '.' | append: count_rest
+                          else
+                            assign shop_rating_count_text = shop_rating_count
+                          endif
+                        -%}
+                        {{ shop_rating_text }}/5 Sterne ({{ shop_rating_count_text }} Bewertungen)
+                      {%- else -%}
+                        {{ block.settings.text }}
+                      {%- endif -%}
+                    </a>
+                    {%- comment -%} Click scrolls to the Judge.me widget when the page has one (no #reviews anchor then). {%- endcomment -%}
+                    <script>
+                      (function () {
+                        var link = document.currentScript.previousElementSibling;
+                        link.addEventListener('click', function (event) {
+                          if (document.getElementById('reviews')) return;
+                          var widgets = document.querySelectorAll('[class*="jdgm-all-reviews-widget"], [class*="jdgm-review-widget"]');
+                          var widget = widgets[widgets.length - 1];
+                          if (!widget) return;
+                          event.preventDefault();
+                          var target = widget.closest('.shopify-section') || widget;
+                          var header = document.querySelector('.section-header, sticky-header');
+                          var offset = header && getComputedStyle(header).position.indexOf('sticky') > -1 ? header.offsetHeight : 0;
+                          window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+                        });
+                      })();
+                    </script>
                   </span>
                 </div>
               {%- when 'title' -%}
@@ -2158,6 +2196,13 @@
       "name": "Custom Rating Text",
       "limit": 1,
       "settings": [
+        {
+          "type": "checkbox",
+          "id": "use_judgeme",
+          "label": "Judge.me numbers",
+          "info": "The shop's live Judge.me rating and review count, e.g. 4,6/5 Sterne (1.364 Bewertungen).",
+          "default": false
+        },
         {
           "type": "inline_richtext",
           "id": "text",
