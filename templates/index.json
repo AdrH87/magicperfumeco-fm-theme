@@ -81,6 +81,7 @@
         "fade_color": "#f2eeeb",
         "show_social_proof": false,
         "social_proof_style": "stacked",
+        "star_color": "",
         "social_proof_eyebrow": "Geliebt von über 10.000 Parfumliebhabern",
         "rating_text": "4,6/5 Sterne",
         "social_proof_text": "",
@@ -162,10 +163,9 @@
         },
         "collection_Jyzpyq": {
           "type": "collection",
-          "disabled": true,
           "settings": {
-            "tab_title": "Neue Düfte",
-            "collection": "neue-dufte",
+            "tab_title": "30% EDP",
+            "collection": "intensives-parfum",
             "description": "",
             "button_text": "Alle anzeigen"
           }
