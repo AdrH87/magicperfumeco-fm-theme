@@ -221,7 +221,7 @@
           "type": "nav_category",
           "settings": {
             "label": "Unisex",
-            "collection": "unisex",
+            "collection": "unisex-parfum",
             "url": "",
             "image": "shopify://shop_images/Magyx_Website_03.webp"
           }
