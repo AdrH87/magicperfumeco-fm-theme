@@ -510,7 +510,7 @@
         "discount_collections": "best-sellers,fuer-maenner,black-utique",
         "image": "shopify://shop_images/gg-weihnachtsset-3x50ml.jpg",
         "image_product": "3-x-50ml-duftgarderobe-44",
-        "pool_collection": "best-sellers",
+        "pool_collection": "perfumes-all",
         "pool_limit": 200,
         "bottle_size": "50ml",
         "pool_extra": "black-utique:100ml",
