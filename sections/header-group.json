@@ -270,6 +270,20 @@
             "label": "Neue Düfte",
             "url": "shopify://collections/neue-dufte"
           }
+        },
+        "menu_item_utique": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Black Utique Luxusdüfte",
+            "url": "shopify://collections/black-utique"
+          }
+        },
+        "menu_item_intense": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Intense (30% EDP)",
+            "url": "shopify://collections/intense"
+          }
         }
       },
       "block_order": [
@@ -281,6 +295,8 @@
         "nav_deal_6x50",
         "nav_deal_8x50",
         "menu_item_gifts",
+        "menu_item_utique",
+        "menu_item_intense",
         "menu_item_bestseller",
         "menu_item_new"
       ]

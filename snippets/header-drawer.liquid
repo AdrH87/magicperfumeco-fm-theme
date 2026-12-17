@@ -5,7 +5,7 @@
   {% render 'header-drawer' %}
 
   Port of the tryscent.co drawer (styles in pm-s-nav-drawer.css):
-  head (account + close) > search pill > category rows > bundle rows > other links > country selector.
+  head (account + close) > search pill > category rows > bundle rows > other links (country selector left out on this store).
   Scent families and the price comparison card are left out on this store.
   The search pill opens the MAGYX search overlay (#MgxSearch) exactly like snippets/mgx-search-trigger.liquid:
   assets/mgx-search.js catches clicks on [data-mgx-search-open] and closes this drawer first.
@@ -166,17 +166,6 @@
               <ul class="pm-nav__list" role="list">{{ nav_more }}</ul>
             {%- endif -%}
           </nav>
-
-          {%- if localization.available_countries.size > 1 -%}
-            <div class="pm-nav__loc">
-              <localization-form data-prevent-hide>
-                {%- form 'localization', id: 'MenuDrawerCountryForm', class: 'localization-form pm-nav__loc-form' -%}
-                  <p class="pm-nav__loc-label" id="MenuDrawerCountryLabel">{{ 'localization.country_label' | t }}</p>
-                  {%- render 'country-localization', localPosition: 'MenuDrawerCountry' -%}
-                {%- endform -%}
-              </localization-form>
-            </div>
-          {%- endif -%}
         </div>
       </div>
     </div>
