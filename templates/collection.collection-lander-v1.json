@@ -77,7 +77,7 @@
         "note": "<p>Leg 2 Parfums in den Warenkorb und erhalte <strong>25 % Rabatt</strong>, bis zu <strong>40 %</strong>, wenn du 8 oder mehr kaufst. Der Rabatt wird automatisch an der Kasse abgezogen.</p>",
         "button_text": "",
         "button_link": "shopify://collections/bestseller-singles",
-        "shipping_text": "Kostenloser Versand ab 60 €"
+        "shipping_text": "Kostenloser Versand ab [shipping]"
       }
     },
     "custom_liquid_trust": {
