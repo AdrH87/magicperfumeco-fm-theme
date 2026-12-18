@@ -23,13 +23,21 @@
 {%- comment -%} Masked products get the cleaned alt text and no magyx_math_ image, see NO-DESIGNERS.md. {%- endcomment -%}
 
 {% liquid
-  # Products tagged 'own_gallery' (and the shower gel template) show only their own images, no marketing images
-  unless product.tags contains 'own_gallery' or product.template_suffix == 'tsr-fm-utique-shower-gel'
-    assign marketing_images = shop.metaobjects['marketing_images']['swedish'].images.value
-    assign fi_marketing_images = shop.metaobjects['marketing_images']['finnish'].images.value
-    assign da_marketing_images = shop.metaobjects['marketing_images']['danish'].images.value
-    assign no_marketing_images = shop.metaobjects['marketing_images']['norwegian'].images.value
-    assign de_marketing_images = shop.metaobjects['marketing_images']['german'].images.value
+  # Marketing images: perfumes read the metaobject marketing_images; UTIQUE shower gels read their own
+  # metaobject shower_gel_marketing_images (same entries, e.g. german), so the perfume ads never show on
+  # shower gels. Products tagged 'own_gallery' show only their own images.
+  assign mi_type = 'marketing_images'
+  assign is_shower_gel = false
+  if product.template_suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-shower-gel'
+    assign is_shower_gel = true
+    assign mi_type = 'shower_gel_marketing_images'
+  endif
+  unless product.tags contains 'own_gallery'
+    assign marketing_images = shop.metaobjects[mi_type]['swedish'].images.value
+    assign fi_marketing_images = shop.metaobjects[mi_type]['finnish'].images.value
+    assign da_marketing_images = shop.metaobjects[mi_type]['danish'].images.value
+    assign no_marketing_images = shop.metaobjects[mi_type]['norwegian'].images.value
+    assign de_marketing_images = shop.metaobjects[mi_type]['german'].images.value
     # F-50: Weglot is gone, so pick the Danish/Finnish marketing images on the server by Shopify locale.
     case request.locale.iso_code
       when 'de'
@@ -44,6 +52,16 @@
         endif
     endcase
   endunless
+
+  # Shower gels without metaobject images show the two marketing images stored in the theme's assets.
+  assign asset_images = ''
+  if is_shower_gel and marketing_images == blank
+    unless product.tags contains 'own_gallery'
+      assign asset_images = 'shower-gel-marketing-1.jpg,shower-gel-marketing-2.jpg'
+    endunless
+  endif
+  assign asset_images = asset_images | split: ','
+  assign asset_alts = 'UTIQUE Duftnoten: Jasmin, White Oud und Vanille|UTIQUE Vorteile im Überblick' | split: '|'
 
   assign gid = section.id | default: product.id
 
@@ -148,6 +166,16 @@
             {%- endunless -%}
           {%- endfor -%}
         {%- endif -%}
+        {%- for asset_image in asset_images -%}
+          {%- assign slide_index = slide_index | plus: 1 -%}
+          <img
+            src="{{ asset_image | asset_url }}"
+            alt="{{ asset_alts[forloop.index0] | escape }}"
+            height="1254"
+            width="1254"
+            loading="lazy"
+            class="{{ slide_class }}">
+        {%- endfor -%}
       </div>
       <div
         data-text="text"
@@ -226,6 +254,16 @@
             {%- endunless -%}
           {%- endfor -%}
         {%- endif -%}
+        {%- for asset_image in asset_images -%}
+          <img
+            id="slider-thumbnail-asset-{{ forloop.index0 }}"
+            src="{{ asset_image | asset_url }}"
+            alt="{{ asset_alts[forloop.index0] | escape }}"
+            height="150"
+            width="150"
+            loading="lazy"
+            class="{{ thumb_class }}">
+        {%- endfor -%}
       </div>
     </div>
   </div>
