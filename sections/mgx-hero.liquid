@@ -322,7 +322,7 @@
             {%- if s.rating_text != blank -%}
               <div class="mgx-hero__pill">
                 <span class="mgx-hero__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                <span>{{ s.rating_text }}</span>
+                <span>{% render 'pm-bs-judgeme-text', use_judgeme: s.rating_from_judgeme, fallback: s.rating_text %}</span>
               </div>
             {%- endif -%}
           {%- elsif s.social_proof_eyebrow != blank or s.rating_text != blank -%}
@@ -333,7 +333,7 @@
               {%- if s.rating_text != blank -%}
                 <div class="mgx-hero__rating">
                   <span class="mgx-hero__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                  <span>{{ s.rating_text }}</span>
+                  <span>{% render 'pm-bs-judgeme-text', use_judgeme: s.rating_from_judgeme, fallback: s.rating_text %}</span>
                 </div>
               {%- endif -%}
             </div>
@@ -457,6 +457,13 @@
       "id": "rating_text",
       "label": "Text next to the stars",
       "default": "4,6/5 Sterne"
+    },
+    {
+      "type": "checkbox",
+      "id": "rating_from_judgeme",
+      "label": "Live Judge.me rating",
+      "default": true,
+      "info": "On: shows the store's Judge.me rating and review count (4,7/5 Sterne (5.902 Bewertungen)). Off or no Judge.me numbers: the text above."
     },
     {
       "type": "text",
